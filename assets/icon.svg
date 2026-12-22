@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g" cx="82%" cy="10%" r="90%">
+      <stop offset="0" stop-color="#2B4A78"/>
+      <stop offset="0.55" stop-color="#16294A"/>
+      <stop offset="1" stop-color="#0D1B33"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <circle cx="256" cy="246" r="174" fill="none" stroke="#E8BC6A" stroke-width="5" opacity="0.9"/>
+  <circle cx="256" cy="246" r="162" fill="none" stroke="#E8BC6A" stroke-width="2" opacity="0.55"/>
+  <text x="256" y="306" text-anchor="middle" font-family="Songti SC, STSong, Noto Serif SC, Georgia, serif" font-weight="700" font-size="188" fill="#FFF4DF">英</text>
+  <text x="256" y="462" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="30" letter-spacing="7" fill="#E8BC6A">UK BRIEF</text>
+</svg>
