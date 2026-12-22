@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#16294A">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="仙女的英语魔法棒：为高校管理者赴英访问设计的 28 天手机端英语强化工具，覆盖出访场景听说、学术与行政交流、会议礼宾、跟读评分、间隔复习与进度记录。">
+  <meta name="description" content="仙女的英语魔法棒：为厦门大学国际学院负责人赴英访问设计的 28 天手机端英语强化工具，覆盖出访场景听说、合作办学与师资交流、会议礼宾、跟读评分、间隔复习与进度记录，并附英国当地生活口语随身查。">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4152,6 +4152,167 @@ html.font-xl .due-actions .btn {
   }
 }
 
+/* ---------- Local life phrases ---------- */
+
+.life-view {
+  min-height: 100dvh;
+  animation: fadeIn 0.22s ease both;
+}
+
+.life-page {
+  padding-top: 16px;
+}
+
+.life-head {
+  margin: 0 0 14px;
+}
+
+.life-head h1 {
+  margin: 4px 0 6px;
+  font-family: var(--serif);
+  font-size: 1.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+}
+
+.life-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.life-scenes {
+  margin-bottom: 13px;
+}
+
+.life-scene {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 82px;
+  padding: 9px 13px 8px;
+  border-radius: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgba(22, 41, 74, 0.05);
+  scroll-snap-align: start;
+}
+
+.life-scene b {
+  font-family: var(--en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.life-scene span {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.life-scene.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.life-scene.is-active b {
+  color: #F5D7A4;
+}
+
+.life-scene.is-active span {
+  color: #FFF8EA;
+}
+
+.life-play {
+  gap: 7px;
+  min-height: 52px;
+  margin-bottom: 13px;
+}
+
+.life-play.is-playing {
+  background: var(--navy);
+  box-shadow: 0 8px 18px rgba(22, 41, 74, 0.2);
+}
+
+.life-card {
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.life-card.is-speaking {
+  border-color: #D8B56A;
+  background: #FFFDF6;
+  box-shadow: 0 6px 18px rgba(178, 122, 28, 0.14);
+}
+
+.life-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.life-nav .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 5px;
+  padding-left: 12px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+.life-tip {
+  margin-top: 14px;
+}
+
+.life-tip svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.quick-card.is-life {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 40px 14px 14px;
+}
+
+.quick-card.is-life .quick-icon {
+  flex: none;
+  background: #E7F0EA;
+  color: #2F6A50;
+}
+
+.quick-card.is-life .quick-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.quick-card.is-life .quick-title {
+  padding-right: 0;
+}
+
+.quick-card.is-life .quick-meta {
+  margin-top: 0;
+}
+
+.quick-card.is-life .quick-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
   </style>
 </head>
 <body>
@@ -4162,8 +4323,9 @@ html.font-xl .due-actions .btn {
   <div id="sheetRoot"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
-/* 英伦行前英语 · 28天课程数据
-   四周主题：抵达与初识 / 学术与行政 / 会议与礼宾 / 综合实战 */
+/* 仙女的英语魔法棒 · 28天课程数据
+   人物设定：厦门大学国际学院负责人赴英访问
+   四周主题：抵达与初识 / 合作办学与师资 / 会议与礼宾 / 综合实战 */
 
 const WEEKS = [
   {
@@ -4176,9 +4338,9 @@ const WEEKS = [
   {
     n: 2,
     label: "WEEK 02",
-    theme: "学术与行政",
-    desc: "围绕校情介绍、合作模式、教学科研与行政对接，把合作想法说清楚。",
-    points: ["学校与学科优势", "合作模式与学分", "科研经费与日程"]
+    theme: "合作办学与师资",
+    desc: "围绕厦大与学院介绍、合作模式、师资交流与行政对接，把合作想法说清楚。",
+    points: ["学校与学院优势", "合作模式与学分", "师资交流与日程"]
   },
   {
     n: 3,
@@ -4226,9 +4388,9 @@ const DAYS = [
         note: "on a ... visit 表示来访目的，简洁自然。"
       },
       {
-        en: "I'm leading a delegation from my university.",
-        cn: "我正带领学校代表团来访。",
-        note: "lead a delegation 带领代表团，正式场合常用。"
+        en: "I'm leading a delegation from Xiamen University.",
+        cn: "我正带领厦门大学代表团来访。",
+        note: "lead a delegation 带领代表团；先说校名，对方更容易接话。"
       },
       {
         en: "We'll be visiting partner universities for about a week.",
@@ -4246,7 +4408,7 @@ const DAYS = [
       context: "你带队抵达伦敦希思罗机场，边检官询问来访目的和停留时间。",
       lines: [
         { sp: "Officer", en: "Good afternoon. What's the purpose of your visit?", cn: "下午好。请问您此行的目的是什么？" },
-        { sp: "You", en: "Good afternoon. I'm here on a university visit. I'm leading a delegation from my university.", cn: "下午好。我是来参加大学访问交流的，正带领学校代表团来访。" },
+        { sp: "You", en: "Good afternoon. I'm here on a university visit. I'm leading a delegation from Xiamen University. I'm the Head of the International College.", cn: "下午好。我是来参加大学访问交流的，正带领厦门大学代表团来访。我是国际学院负责人。" },
         { sp: "Officer", en: "I see. How long do you intend to stay?", cn: "明白了。您计划停留多久？" },
         { sp: "You", en: "About ten days. We'll be visiting partner universities in London and Manchester.", cn: "大约十天。我们将访问伦敦和曼彻斯特的合作院校。" },
         { sp: "Officer", en: "And where will you be staying?", cn: "你们住在哪里？" },
@@ -4262,10 +4424,10 @@ const DAYS = [
         tip: "here on a 连读为 /hɪər ɒn ə/，重读 university visit。"
       },
       {
-        en: "I'm leading a delegation from my university.",
-        cn: "我正带领学校代表团来访。",
+        en: "I'm leading a delegation from Xiamen University.",
+        cn: "我正带领厦门大学代表团来访。",
         focus: "单词重音",
-        tip: "delegation 重音在第三个音节 /ˌdelɪˈɡeɪʃn/，不要读成 DE-le-ga-tion。"
+        tip: "delegation 重音在第三个音节 /ˌdelɪˈɡeɪʃn/，不要读成 DE-le-ga-tion；Xiamen 的 X 读 /ʃ/，重音在后一音节。"
       },
       {
         en: "We'll be staying at the university guest house.",
@@ -4276,14 +4438,14 @@ const DAYS = [
     ],
     quiz: [
       {
-        q: "边检官问：What's the purpose of your visit? 最得体的回答是？",
+        q: "边检官问：What's the purpose of your visit? 结合你的身份，最得体的回答是？",
         opts: [
-          "I'm here on a university visit.",
+          "I'm here on a university visit. I'm leading a delegation from Xiamen University.",
           "I like visiting very much.",
           "What do you think?"
         ],
         a: 0,
-        why: "purpose of your visit 问的是来访目的，直接说明 on a university visit 最清楚，其余两句答非所问。"
+        why: "purpose of your visit 问的是来访目的，说明 on a university visit 并报出厦门大学代表团最清楚；其余两句答非所问。"
       },
       {
         q: "边检官问 How long do you intend to stay? 你想回答“大约十天”，应说：",
@@ -4402,14 +4564,14 @@ const DAYS = [
     sub: "第一次见面，用 30 秒说清“我是谁、来做什么”",
     objectives: [
       "用 2—3 句话完成正式自我介绍",
-      "介绍所在部门与分管领域",
+      "说清所在学院与职务（厦门大学国际学院负责人）",
       "在初次见面时表达合作意愿"
     ],
     phrases: [
       {
-        en: "Let me introduce myself. I'm responsible for international affairs at my university.",
-        cn: "我先自我介绍一下。我在学校分管国际事务。",
-        note: "Let me introduce myself 适合正式场合开场。"
+        en: "Let me introduce myself. I'm the Head of the International College of Xiamen University.",
+        cn: "我先自我介绍一下，我是厦门大学国际学院负责人。",
+        note: "Let me introduce myself 适合正式场合开场；Head of the International College 说清学院与职务。"
       },
       {
         en: "I've been looking forward to meeting you.",
@@ -4432,7 +4594,7 @@ const DAYS = [
       context: "你带队访问英国合作大学，国际处处长 Sarah 到门口迎接。",
       lines: [
         { sp: "Sarah", en: "Welcome to our university! I'm Sarah, Head of the International Office. It's a pleasure to meet you.", cn: "欢迎来到我们学校！我是国际处处长 Sarah，很高兴见到您。" },
-        { sp: "You", en: "Thank you, Sarah. It's a pleasure to meet you too. Let me introduce myself. I'm responsible for international affairs at my university.", cn: "谢谢 Sarah，我也很高兴见到您。我先自我介绍一下，我在学校分管国际事务。" },
+        { sp: "You", en: "Thank you, Sarah. It's a pleasure to meet you too. Let me introduce myself. I'm the Head of the International College of Xiamen University.", cn: "谢谢 Sarah，我也很高兴见到您。我先自我介绍一下，我是厦门大学国际学院负责人。" },
         { sp: "Sarah", en: "Thank you for coming all this way. How was your journey?", cn: "感谢您远道而来。一路上还顺利吗？" },
         { sp: "You", en: "Very smooth, thank you. I've been looking forward to meeting you and your colleagues.", cn: "很顺利，谢谢。我一直很期待与您和各位同事见面。" },
         { sp: "Sarah", en: "We've been looking forward to it too. Shall we go through to the meeting room?", cn: "我们也很期待。我们到会议室谈吧？" },
@@ -4461,14 +4623,14 @@ const DAYS = [
     ],
     quiz: [
       {
-        q: "初次见到合作方，以下哪句最适合开场？",
+        q: "初次见到合作方，以下哪句最适合开场并介绍身份？",
         opts: [
-          "Let me introduce myself. I'm responsible for international affairs.",
+          "Let me introduce myself. I'm the Head of the International College of Xiamen University.",
           "My English is very poor, please forgive me.",
           "I have read all your university's documents."
         ],
         a: 0,
-        why: "自信简洁地介绍身份最得体；过度自谦或夸张都不适合正式初识。"
+        why: "先致意、再说清所在学院与职务，自信简洁最得体；过度自谦或夸口都不适合正式初识。"
       },
       {
         q: "对方说 It's a pleasure to meet you. 最恰当的回应是：",
@@ -4591,13 +4753,13 @@ const DAYS = [
     ],
     phrases: [
       {
-        en: "May I introduce my colleague, Dr Wang, our Director of Research?",
-        cn: "请允许我介绍我的同事，研究处处长王博士。",
+        en: "May I introduce my colleague, Dr Wang, our Head of Teaching and Learning?",
+        cn: "请允许我介绍我的同事，教学负责人王博士。",
         note: "May I introduce... 是正式介绍他人的标准句式。"
       },
       {
-        en: "I'd like you to meet Dr Wang, who leads our research team.",
-        cn: "我想请您认识一下王博士，他负责我们的研究团队。",
+        en: "I'd like you to meet Dr Wang, who leads our teaching team.",
+        cn: "我想请您认识一下王博士，她负责我们的教学团队。",
         note: "I'd like you to meet... 比 This is... 更正式。"
       },
       {
@@ -4615,10 +4777,10 @@ const DAYS = [
       title: "会前介绍双方人员",
       context: "你向英方介绍随行同事，双方交换名片。",
       lines: [
-        { sp: "You", en: "Professor Hughes, may I introduce my colleague, Dr Wang? She is our Director of Research.", cn: "Hughes 教授，请允许我介绍我的同事王博士，她是我们研究处处长。" },
+        { sp: "You", en: "Professor Hughes, may I introduce my colleague, Dr Wang? She is our Head of Teaching and Learning.", cn: "Hughes 教授，请允许我介绍我的同事王博士，她是我们的教学负责人。" },
         { sp: "Prof. Hughes", en: "How do you do, Dr Wang? It's a pleasure to meet you.", cn: "您好，王博士。很高兴认识您。" },
         { sp: "Dr Wang", en: "How do you do? It's a pleasure to meet you too.", cn: "您好，我也很高兴认识您。" },
-        { sp: "You", en: "And this is Mr David Clark, our Head of International Programmes.", cn: "这位是 David Clark 先生，我们的国际项目负责人。" },
+        { sp: "You", en: "And this is Ms Lin, our Admissions Director.", cn: "这位是林女士，我们的招生负责人。" },
         { sp: "Prof. Hughes", en: "Welcome, both of you. Here's my card. Do feel free to email me.", cn: "欢迎两位。这是我的名片，欢迎随时给我发邮件。" },
         { sp: "Dr Wang", en: "Thank you. Here's mine.", cn: "谢谢，这是我的名片。" }
       ]
@@ -4688,9 +4850,9 @@ const DAYS = [
         note: "a real honour 适合正式晚宴致谢。"
       },
       {
-        en: "On behalf of our university, I'd like to thank you for your warm hospitality.",
-        cn: "我谨代表学校感谢你们的热情接待。",
-        note: "On behalf of... 是祝酒与致辞的经典开头。"
+        en: "On behalf of Xiamen University, I'd like to thank you for your warm hospitality.",
+        cn: "我谨代表厦门大学感谢你们的热情接待。",
+        note: "On behalf of... 是祝酒与致辞的经典开头，后面接校名或学院名。"
       },
       {
         en: "May I propose a toast to our partnership and to your good health?",
@@ -4710,7 +4872,7 @@ const DAYS = [
         { sp: "Host", en: "We're delighted to welcome our friends from China. We hope you enjoy your evening.", cn: "我们非常高兴欢迎来自中国的朋友。希望大家度过一个愉快的夜晚。" },
         { sp: "You", en: "Thank you for your kind invitation. It's a real honour to be here.", cn: "感谢您的盛情邀请，能来到这里深感荣幸。" },
         { sp: "Host", en: "Would you like to say a few words?", cn: "您愿意说几句吗？" },
-        { sp: "You", en: "Yes, thank you. On behalf of our university, I'd like to thank you for your warm hospitality.", cn: "好的，谢谢。我谨代表学校感谢你们的热情接待。" },
+        { sp: "You", en: "Yes, thank you. On behalf of Xiamen University, I'd like to thank you for your warm hospitality.", cn: "好的，谢谢。我谨代表厦门大学感谢你们的热情接待。" },
         { sp: "You", en: "We've had very productive discussions today, and we look forward to working together.", cn: "今天我们进行了非常有成效的讨论，期待今后携手合作。" },
         { sp: "You", en: "May I propose a toast to our partnership and to your good health? To cooperation and friendship. Cheers!", cn: "请允许我提议，为我们的合作、为各位的健康干杯！为合作与友谊，干杯！" }
       ]
@@ -4723,10 +4885,10 @@ const DAYS = [
         tip: "honour 的 h 不发音，读 /ˈɒnə/；重读 real 和 honour，句尾降调。"
       },
       {
-        en: "On behalf of our university, I'd like to thank you.",
-        cn: "我谨代表学校感谢您。",
+        en: "On behalf of Xiamen University, I'd like to thank you.",
+        cn: "我谨代表厦门大学感谢您。",
         focus: "节奏与连读",
-        tip: "On behalf of 连读顺滑，重读 behalf、university、thank；I'd like to 轻读。"
+        tip: "On behalf of 连读顺滑，重读 behalf、Xiamen University、thank；I'd like to 轻读。"
       },
       {
         en: "May I propose a toast to our partnership?",
@@ -4739,12 +4901,12 @@ const DAYS = [
       {
         q: "晚宴上主人请你致辞，你最得体的开场是：",
         opts: [
-          "Thank you for your kind invitation. On behalf of our university, I'd like to thank you for your warm hospitality.",
+          "Thank you for your kind invitation. On behalf of Xiamen University, I'd like to thank you for your warm hospitality.",
           "I am not good at speaking, so I will be short.",
           "Please give me more wine before I speak."
         ],
         a: 0,
-        why: "正式回应先致谢，再代表学校表达感谢，得体大方；过度自谦或提私人要求都不合适。"
+        why: "正式回应先致谢，再代表厦门大学表达感谢，得体大方；过度自谦或提私人要求都不合适。"
       },
       {
         q: "祝酒时，以下哪句最符合英语习惯？",
@@ -4860,28 +5022,28 @@ const DAYS = [
     id: 8,
     week: 2,
     tag: "校情",
-    title: "介绍学校与学科优势",
-    sub: "用一分钟让对方记住你们学校的特色",
+    title: "介绍学校与学院优势",
+    sub: "用一分钟让对方记住厦大与国际学院的特色",
     objectives: [
-      "用数字和事实介绍学校概况",
-      "突出优势学科与合作亮点",
+      "用事实介绍厦门大学与国际学院的定位",
+      "突出优势学科与合作办学亮点",
       "邀请对方进一步了解具体学院"
     ],
     phrases: [
       {
-        en: "Our university has a strong reputation in engineering and applied sciences.",
-        cn: "我校在工程与应用科学领域享有良好声誉。",
+        en: "Xiamen University has a strong reputation in economics, management and marine science.",
+        cn: "厦门大学在经济学、管理学和海洋科学领域享有良好声誉。",
         note: "have a strong reputation in... 介绍优势学科的地道表达。"
       },
       {
-        en: "What really sets us apart is our close links with industry.",
-        cn: "我们真正的特色在于与产业界的紧密联系。",
-        note: "What sets us apart is... 用来突出差异化优势。"
+        en: "What really sets our International College apart is our twenty years of experience.",
+        cn: "我们国际学院真正的特色，是二十年的办学积累。",
+        note: "What sets... apart is... 突出差异化优势；用经验年限比空讲特色更有说服力。"
       },
       {
-        en: "We have over 30,000 students, including more than 2,000 international students.",
-        cn: "我们有三万多名学生，其中包括两千多名国际学生。",
-        note: "用具体数字增强说服力；over 比 more than 更口语。"
+        en: "We run 3+1 and 2+2 programmes with a wide network of UK partner universities.",
+        cn: "我们与众多英国合作院校开设 3+1 和 2+2 项目。",
+        note: "run a programme 开设项目；3+1、2+2 读作 three plus one、two plus two。"
       },
       {
         en: "I'd be happy to put you in touch with the relevant department.",
@@ -4890,29 +5052,29 @@ const DAYS = [
       }
     ],
     dialogue: {
-      title: "校情介绍",
-      context: "在首次工作会谈中，你向英方介绍学校概况与合作优势。",
+      title: "学院介绍",
+      context: "在首次工作会谈中，你向英方介绍厦门大学国际学院的办学情况。",
       lines: [
-        { sp: "Host", en: "Could you tell us a little about your university?", cn: "能否简要介绍一下贵校？" },
-        { sp: "You", en: "Certainly. Our university has a strong reputation in engineering and applied sciences.", cn: "当然。我校在工程与应用科学领域享有良好声誉。" },
-        { sp: "Host", en: "That's very interesting. How large is the student body?", cn: "很有意思。学生规模有多大？" },
-        { sp: "You", en: "We have over 30,000 students, including more than 2,000 international students.", cn: "我们有三万多名学生，其中包括两千多名国际学生。" },
-        { sp: "Host", en: "What would you say are your main strengths?", cn: "您认为贵校的主要优势是什么？" },
-        { sp: "You", en: "What really sets us apart is our close links with industry. I'd be happy to put you in touch with the relevant department.", cn: "我们真正的特色在于与产业界的紧密联系。我很乐意帮您与相关学院建立联系。" }
+        { sp: "Host", en: "Could you tell us a little about your college?", cn: "能否简要介绍一下贵院？" },
+        { sp: "You", en: "Certainly. The International College is a dedicated college of Xiamen University for study-abroad education.", cn: "当然。厦门大学国际学院是学校专门从事出国留学教育的学院。" },
+        { sp: "Host", en: "What makes your programmes distinctive?", cn: "你们的项目有哪些特色？" },
+        { sp: "You", en: "What really sets us apart is our twenty years of experience. We run 3+1 and 2+2 programmes with a wide network of UK partner universities.", cn: "我们真正的特色是二十年的办学积累。我们与众多英国合作院校开设 3+1 和 2+2 项目。" },
+        { sp: "Host", en: "And how do you draw on the university's strengths?", cn: "你们如何依托学校的学科优势？" },
+        { sp: "You", en: "Xiamen University has a strong reputation in economics, management and marine science, and our programmes build on those strengths. I'd be happy to put you in touch with the relevant department.", cn: "厦门大学在经济学、管理学和海洋科学领域享有良好声誉，我们的项目正是依托这些优势。我很乐意帮您与相关学院建立联系。" }
       ]
     },
     shadow: [
       {
-        en: "Our university has a strong reputation in engineering.",
-        cn: "我校在工程领域享有良好声誉。",
+        en: "Xiamen University has a strong reputation in economics and management.",
+        cn: "厦门大学在经济学和管理学领域享有良好声誉。",
         focus: "单词重音与弱读",
-        tip: "university 重音在第三音节 /ˌjuːnɪˈvɜːsəti/；reputation 重音在第三音节 /ˌrepjuˈteɪʃn/。"
+        tip: "university 重音在第三音节 /ˌjuːnɪˈvɜːsəti/；reputation 重音在第三音节 /ˌrepjuˈteɪʃn/；Xiamen 的 X 读 /ʃ/。"
       },
       {
-        en: "What really sets us apart is our close links with industry.",
-        cn: "我们真正的特色在于与产业界的紧密联系。",
+        en: "What really sets our International College apart is our twenty years of experience.",
+        cn: "我们国际学院真正的特色，是二十年的办学积累。",
         focus: "句子重音",
-        tip: "重读 really、apart、close links、industry；sets us apart 连读，apart 的 /ɑː/ 拉长。"
+        tip: "重读 really、apart、International College、twenty years、experience；experience 重音在第二音节 /ɪkˈspɪəriəns/。"
       },
       {
         en: "I'd be happy to put you in touch with them.",
@@ -4923,14 +5085,14 @@ const DAYS = [
     ],
     quiz: [
       {
-        q: "英方问 What are your main strengths? 以下回答最专业的是：",
+        q: "英方问 What makes your programmes distinctive? 以下回答最专业的是：",
         opts: [
-          "What really sets us apart is our close links with industry.",
+          "What really sets us apart is our twenty years of experience.",
           "We are strong because we are very big.",
           "I think we have no weaknesses at all."
         ],
         a: 0,
-        why: "用具体特色说明优势最有说服力；笼统说“大”或否认短板都显得不专业。"
+        why: "用具体的办学积累说明特色最有说服力；笼统说“大”或否认短板都显得不专业。"
       },
       {
         q: "你想表示愿意帮对方对接相关学院，应说：",
@@ -4945,7 +5107,7 @@ const DAYS = [
     ],
     tip: {
       title: "数据要准",
-      body: "介绍学校时，师生规模、学科排名、国际合作项目等数字要提前核对口径，宁可不提排名也不要说过头。英方更看重具体事实和合作契合点，少用 best、No.1 这类绝对化表述。"
+      body: "介绍学校和学院时，办学历史、项目类型（3+1、2+2）、合作院校数量等口径要提前核对，宁可不提排名也不要说过头。英方更看重具体事实和合作契合点，少用 best、No.1 这类绝对化表述。"
     }
   },
   {
@@ -4955,19 +5117,19 @@ const DAYS = [
     title: "谈合作意向与合作模式",
     sub: "从“有意向”推进到“怎么合作”",
     objectives: [
-      "提出学生交流、教师互访等合作方向",
+      "提出学生升学衔接、教师互访等合作方向",
       "用试探性语气提出建议",
       "询问对方优先关注的合作领域"
     ],
     phrases: [
       {
-        en: "We're particularly interested in exploring student exchange programmes.",
-        cn: "我们特别希望探讨学生交流项目。",
-        note: "explore 比 discuss 更有“共同探索”的意味。"
+        en: "We're particularly interested in exploring progression routes for our students.",
+        cn: "我们特别希望探讨学生的升学衔接路径。",
+        note: "explore 比 discuss 更有“共同探索”的意味；progression routes 指升入合作院校的衔接路径。"
       },
       {
-        en: "Would a joint research centre be of interest to your university?",
-        cn: "贵校是否有兴趣共建联合研究中心？",
+        en: "Would a joint summer programme be of interest to your university?",
+        cn: "贵校是否有兴趣合作开设暑期项目？",
         note: "be of interest to... 是委婉询问意向的正式表达。"
       },
       {
@@ -4986,25 +5148,25 @@ const DAYS = [
       context: "双方在国际处会议室讨论可能的合作模式。",
       lines: [
         { sp: "Host", en: "What kind of collaboration do you have in mind?", cn: "你们设想的是哪种合作？" },
-        { sp: "You", en: "We're particularly interested in exploring student exchange programmes.", cn: "我们特别希望探讨学生交流项目。" },
-        { sp: "Host", en: "That's one option. We're also keen to strengthen research links.", cn: "这是一个方向。我们也希望加强科研合作。" },
-        { sp: "You", en: "Would a joint research centre be of interest to your university?", cn: "贵校是否有兴趣共建联合研究中心？" },
+        { sp: "You", en: "We're particularly interested in exploring progression routes for our students.", cn: "我们特别希望探讨学生的升学衔接路径。" },
+        { sp: "Host", en: "That's one option. Our students would also welcome more opportunities in China.", cn: "这是一个方向。我们的学生也会欢迎更多来中国学习的机会。" },
+        { sp: "You", en: "Would a joint summer programme be of interest to your university?", cn: "贵校是否有兴趣合作开设暑期项目？" },
         { sp: "Host", en: "Possibly. Which areas would you see as the priority?", cn: "有可能。您认为哪些领域应作为重点？" },
         { sp: "You", en: "Perhaps we could start with a short-term academic staff exchange and build from there.", cn: "也许我们可以从短期教师互访开始，再逐步拓展。" }
       ]
     },
     shadow: [
       {
-        en: "We're particularly interested in exploring student exchange programmes.",
-        cn: "我们特别希望探讨学生交流项目。",
+        en: "We're particularly interested in exploring progression routes for our students.",
+        cn: "我们特别希望探讨学生的升学衔接路径。",
         focus: "重音与弱读",
-        tip: "particularly 有五个音节，重音在第二音节 /pəˈtɪkjələli/；interested 重读首音节。"
+        tip: "particularly 有五个音节，重音在第二音节 /pəˈtɪkjələli/；progression 重音在第二音节 /prəˈɡreʃn/；重读 routes、students。"
       },
       {
-        en: "Would a joint research centre be of interest to your university?",
-        cn: "贵校是否有兴趣共建联合研究中心？",
+        en: "Would a joint summer programme be of interest to your university?",
+        cn: "贵校是否有兴趣合作开设暑期项目？",
         focus: "语调与英式读音",
-        tip: "一般疑问句用升调；joint 的 /ɔɪ/ 饱满，centre 英式读 /ˈsentə/，r 不发音。"
+        tip: "一般疑问句用升调；joint 的 /ɔɪ/ 饱满，programme 英式读 /ˈprəʊɡræm/，重音在首音节。"
       },
       {
         en: "Perhaps we could start with a short-term academic staff exchange.",
@@ -5045,7 +5207,7 @@ const DAYS = [
     week: 2,
     tag: "教学",
     title: "课程、学分与质量保障",
-    sub: "谈学生交换时绕不开的学分、课程与质量话题",
+    sub: "谈学生升学衔接时绕不开的学分、课程与质量话题",
     objectives: [
       "说明学分互认的基本条件",
       "询问课程设置与语言要求",
@@ -5053,9 +5215,9 @@ const DAYS = [
     ],
     phrases: [
       {
-        en: "How do you handle credit transfer for exchange students?",
-        cn: "交换学生的学分转换你们是如何处理的？",
-        note: "credit transfer 指学分转换与互认。"
+        en: "How do you handle credit transfer for our students?",
+        cn: "我们学生的学分转换你们是如何处理的？",
+        note: "credit transfer 指学分转换与互认；our students 指从国际学院升入贵校的学生。"
       },
       {
         en: "Students would normally need an overall IELTS score of 6.5.",
@@ -5074,10 +5236,10 @@ const DAYS = [
       }
     ],
     dialogue: {
-      title: "讨论学生交换细节",
-      context: "双方进一步讨论交换学生的课程、学分与语言门槛。",
+      title: "讨论学生升学衔接细节",
+      context: "双方进一步讨论国际学院学生升入英方院校的课程、学分与语言门槛。",
       lines: [
-        { sp: "You", en: "How do you handle credit transfer for exchange students?", cn: "交换学生的学分转换你们是如何处理的？" },
+        { sp: "You", en: "How do you handle credit transfer for our students?", cn: "我们学生的学分转换你们是如何处理的？" },
         { sp: "Host", en: "We normally map each student's modules to your curriculum. Could you send us the module descriptions?", cn: "我们通常把每位学生的课程模块与贵校培养方案对应。能否把课程模块说明发给我们？" },
         { sp: "You", en: "Of course. And what about the language requirement?", cn: "当然可以。语言要求方面呢？" },
         { sp: "Host", en: "Students would normally need an overall IELTS score of 6.5, with no band below 6.0.", cn: "学生通常需要雅思总分 6.5，单项不低于 6.0。" },
@@ -5087,10 +5249,10 @@ const DAYS = [
     },
     shadow: [
       {
-        en: "How do you handle credit transfer for exchange students?",
-        cn: "交换学生的学分转换你们是如何处理的？",
+        en: "How do you handle credit transfer for our students?",
+        cn: "我们学生的学分转换你们是如何处理的？",
         focus: "节奏与重音",
-        tip: "重读 handle、credit transfer、exchange；handle 的 /æ/ 要张开，transfer 此处是名词，重音在首音节 /ˈtrænsfɜː/。"
+        tip: "重读 handle、credit transfer、our students；handle 的 /æ/ 要张开，transfer 此处是名词，重音在首音节 /ˈtrænsfɜː/。"
       },
       {
         en: "Students would normally need an overall IELTS score of six point five.",
@@ -5107,9 +5269,9 @@ const DAYS = [
     ],
     quiz: [
       {
-        q: "你想询问交换学生的学分如何转换，应说：",
+        q: "你想询问我们学生的学分如何转换，应说：",
         opts: [
-          "How do you handle credit transfer for exchange students?",
+          "How do you handle credit transfer for our students?",
           "How many credits do you have in your bank?",
           "Can students graduate without any credits?"
         ],
@@ -5119,7 +5281,7 @@ const DAYS = [
       {
         q: "英方说 Students would normally need an overall IELTS score of 6.5. 这句话的意思是：",
         opts: [
-          "交换学生通常需要雅思总分 6.5。",
+          "我们的学生通常需要雅思总分 6.5。",
           "所有学生都必须雅思 6.5，没有例外。",
           "学生需要单项 6.5 分。"
         ],
@@ -5135,93 +5297,93 @@ const DAYS = [
   {
     id: 11,
     week: 2,
-    tag: "科研",
-    title: "科研合作与经费",
-    sub: "从联合研究到经费来源，把合作想法落到项目上",
+    tag: "师资",
+    title: "师资交流与教师发展",
+    sub: "从教师访学到联合教研，把师资合作谈具体",
     objectives: [
-      "提出联合研究或联合申报项目的设想",
-      "询问经费来源与申请机制",
-      "讨论知识产权与成果归属的基本表述"
+      "提出教师访学与联合教研的设想",
+      "询问对方对访问教师的支持机制",
+      "讨论费用分担与工作量的基本表述"
     ],
     phrases: [
       {
-        en: "We'd be keen to develop a joint research project in smart manufacturing.",
-        cn: "我们很希望在智能制造领域开展联合研究项目。",
-        note: "be keen to do 表达积极意愿，比 want to 更正式。"
+        en: "We'd be keen to set up a staff development programme for our teachers.",
+        cn: "我们很希望为教师搭建一个教师发展项目。",
+        note: "be keen to do 表达积极意愿，比 want to 更正式；staff development 指教师专业发展。"
       },
       {
-        en: "What funding sources might be available for this kind of project?",
-        cn: "这类项目可能有哪些经费来源？",
-        note: "funding sources 指经费渠道，用 might 更委婉。"
+        en: "What support might be available for visiting teachers?",
+        cn: "访问教师可能获得哪些支持？",
+        note: "用 might 让询问更委婉、更有余地。"
       },
       {
-        en: "Would there be opportunities to apply for joint grants?",
-        cn: "是否有机会联合申请科研项目经费？",
-        note: "joint grants 指联合申请的资助项目。"
+        en: "Would there be opportunities for our teachers to join joint teaching projects?",
+        cn: "我们的教师是否有机会参与联合教学项目？",
+        note: "joint teaching projects 指双方教师共同参与的教学项目。"
       },
       {
-        en: "We would need to agree on intellectual property arrangements early on.",
-        cn: "我们需要尽早就知识产权安排达成一致。",
-        note: "intellectual property 知识产权；early on 尽早。"
+        en: "We would need to agree on how costs are shared early on.",
+        cn: "我们需要尽早就费用如何分担达成一致。",
+        note: "how costs are shared 费用分担方式；early on 尽早。"
       }
     ],
     dialogue: {
-      title: "科研合作磋商",
-      context: "双方讨论在智能制造领域联合研究的可行性、经费与知识产权。",
+      title: "师资合作磋商",
+      context: "双方讨论教师访学与联合教研的可行性、支持方式与费用分担。",
       lines: [
-        { sp: "You", en: "We'd be keen to develop a joint research project in smart manufacturing.", cn: "我们很希望在智能制造领域开展联合研究项目。" },
-        { sp: "Host", en: "That's an area of real strength for us as well. What funding sources did you have in mind?", cn: "这也是我们的优势领域。你们考虑过哪些经费渠道？" },
-        { sp: "You", en: "What funding sources might be available for this kind of project?", cn: "这类项目可能有哪些经费来源？" },
-        { sp: "Host", en: "There are national and EU schemes, though UK-based teams now face some restrictions. We could also explore industry sponsorship.", cn: "有国家和欧盟层面的资助计划，不过英国团队目前面临一些限制。我们也可以探讨企业赞助。" },
-        { sp: "You", en: "Would there be opportunities to apply for joint grants?", cn: "是否有机会联合申请科研项目经费？" },
-        { sp: "Host", en: "Yes, and we would need to agree on intellectual property arrangements early on.", cn: "有的，而且我们需要尽早就知识产权安排达成一致。" }
+        { sp: "You", en: "We'd be keen to set up a staff development programme for our teachers.", cn: "我们很希望为教师搭建一个教师发展项目。" },
+        { sp: "Host", en: "That's an area we'd be glad to support. What did you have in mind?", cn: "这方面我们很乐意支持。你们有什么设想？" },
+        { sp: "You", en: "What support might be available for visiting teachers?", cn: "访问教师可能获得哪些支持？" },
+        { sp: "Host", en: "We can offer mentoring and teaching observation, though visiting teachers normally cover their own travel costs.", cn: "我们可以提供导师指导和教学观摩，不过访问教师的差旅费通常自理。" },
+        { sp: "You", en: "Would there be opportunities for our teachers to join joint teaching projects?", cn: "我们的教师是否有机会参与联合教学项目？" },
+        { sp: "Host", en: "Yes, and we would need to agree on how costs are shared early on.", cn: "有的，而且我们需要尽早就费用如何分担达成一致。" }
       ]
     },
     shadow: [
       {
-        en: "We'd be keen to develop a joint research project.",
-        cn: "我们很希望开展联合研究项目。",
+        en: "We'd be keen to set up a staff development programme.",
+        cn: "我们很希望搭建一个教师发展项目。",
         focus: "连读与重音",
-        tip: "keen to 连读；重读 keen、develop、joint research project，project 作名词重音在首音节 /ˈprɒdʒekt/。"
+        tip: "keen to 连读；重读 keen、set up、staff development、programme；development 重音在第二音节 /dɪˈveləpmənt/。"
       },
       {
-        en: "What funding sources might be available for this project?",
-        cn: "这个项目可能有哪些经费来源？",
+        en: "What support might be available for visiting teachers?",
+        cn: "访问教师可能获得哪些支持？",
         focus: "语调与词重音",
-        tip: "特殊疑问句用降调；重读 funding、sources、available；available 重音在第二音节 /əˈveɪləbl/。"
+        tip: "特殊疑问句用降调；重读 support、available、visiting teachers；available 重音在第二音节 /əˈveɪləbl/。"
       },
       {
-        en: "We would need to agree on intellectual property arrangements.",
-        cn: "我们需要就知识产权安排达成一致。",
-        focus: "长词重音",
-        tip: "intellectual 重音在第三音节 /ˌɪntəˈlektʃuəl/；property 重音在首音节 /ˈprɒpəti/；arrangements 重音在第二音节。"
+        en: "We would need to agree on how costs are shared.",
+        cn: "我们需要就费用如何分担达成一致。",
+        focus: "弱读与连读",
+        tip: "would need to 中 d 轻读，need to 连读；agree on 连读；重读 costs、shared。"
       }
     ],
     quiz: [
       {
-        q: "你想了解这类项目可能有哪些经费来源，最得体的问法是：",
+        q: "你想了解访问教师可能获得哪些支持，最得体的问法是：",
         opts: [
-          "What funding sources might be available for this kind of project?",
-          "Who will give us the money?",
-          "You must pay for the project."
+          "What support might be available for visiting teachers?",
+          "What will you give our teachers?",
+          "You must pay for our teachers."
         ],
         a: 0,
-        why: "funding sources 与 might be available 既专业又委婉；其余说法过于直接或失礼。"
+        why: "support 与 might be available 既专业又委婉；其余说法过于直接或失礼。"
       },
       {
-        q: "讨论联合研究时，intellectual property arrangements 指的是：",
+        q: "讨论师资合作时，agree on how costs are shared 指的是：",
         opts: [
-          "知识产权安排",
-          "智力测试安排",
-          "科研人员差旅安排"
+          "就费用如何分担达成一致",
+          "就教师的职称评定达成一致",
+          "就学生名额分配达成一致"
         ],
         a: 0,
-        why: "intellectual property 是“知识产权”的固定术语，简称 IP，是联合研究协议中的关键条款。"
+        why: "share costs 是分担费用；费用与教学工作量是师资合作中最需要提前谈清的部分。"
       }
     ],
     tip: {
       title: "敏感话题留有余地",
-      body: "经费与知识产权是合作中最敏感的部分。初次洽谈时先确认共同兴趣和申请渠道，具体条款留给后续工作层和法务对接。不确定对方政策时，用问题代替判断，例如 How does that work on your side?"
+      body: "费用分担、教学工作量与成果归属是师资合作中最敏感的部分。初次洽谈时先确认共同兴趣和支持方式，具体条款留给后续工作层对接。不确定对方政策时，用问题代替判断，例如 How does that work on your side?"
     }
   },
   {
@@ -5263,8 +5425,8 @@ const DAYS = [
       lines: [
         { sp: "Host", en: "Shall we run through tomorrow's schedule?", cn: "我们过一遍明天的日程好吗？" },
         { sp: "You", en: "Yes, please. Could we confirm the schedule for tomorrow morning?", cn: "好的。我们能否确认一下明天上午的日程？" },
-        { sp: "Host", en: "You're meeting the Vice-Chancellor at nine, followed by a tour of the library at eleven.", cn: "您九点会见校长，十一点参观图书馆。" },
-        { sp: "You", en: "Would it be possible to move the library tour to half past two? We may need more time with the Vice-Chancellor.", cn: "有没有可能把图书馆参观改到两点半？我们与校长会见可能需要更多时间。" },
+        { sp: "Host", en: "You're meeting the Pro-Vice-Chancellor (International) at nine, followed by a tour of the language centre at eleven.", cn: "您九点会见分管国际事务的副校长，十一点参观语言中心。" },
+        { sp: "You", en: "Would it be possible to move the language centre tour to half past two? We may need more time with the Pro-Vice-Chancellor.", cn: "有没有可能把语言中心参观改到两点半？我们与副校长会见可能需要更多时间。" },
         { sp: "Host", en: "Let me check. Yes, that should be fine. I'll update the diary.", cn: "我查一下。可以，没问题。我来更新日程。" },
         { sp: "You", en: "Thank you. And who would be our main point of contact during the visit?", cn: "谢谢。访问期间谁是我们的主要联络人？" }
       ]
@@ -5293,7 +5455,7 @@ const DAYS = [
       {
         q: "你想礼貌地把参观改到下午两点半，最合适的说法是：",
         opts: [
-          "Would it be possible to move the library tour to half past two?",
+          "Would it be possible to move the tour to half past two?",
           "We change the tour to two thirty. No problem.",
           "You must move the tour because we are busy."
         ],
@@ -5320,7 +5482,7 @@ const DAYS = [
     id: 13,
     week: 2,
     tag: "参访",
-    title: "参访院系与实验室",
+    title: "参访学院与教学设施",
     sub: "参观时听得懂、问得出、赞得准",
     objectives: [
       "在参观中提出有深度的问题",
@@ -5350,16 +5512,16 @@ const DAYS = [
       }
     ],
     dialogue: {
-      title: "参观智能制造实验室",
-      context: "英方教授带你参观实验室，并介绍学生如何使用设备。",
+      title: "参观金融交易实验室",
+      context: "英方商学院教授带你参观交易实验室，并介绍学生如何使用。",
       lines: [
-        { sp: "Professor", en: "This is our advanced robotics lab. Students use it for final-year projects.", cn: "这是我们的先进机器人实验室，学生在这里完成毕业设计。" },
+        { sp: "Professor", en: "This is our new trading floor. Students use it to practise financial trading.", cn: "这是我们的新交易实验室，学生在这里练习金融交易。" },
         { sp: "You", en: "This is most impressive. Could you tell us more about how this facility is used in teaching?", cn: "这令人印象深刻。能否多介绍一下这个设施在教学中的使用？" },
-        { sp: "Professor", en: "Certainly. Undergraduates start with supervised projects, and postgraduate students run their own experiments.", cn: "当然。本科生从有指导的项目开始，研究生则自主开展实验。" },
+        { sp: "Professor", en: "Certainly. Undergraduates start with supervised projects, and postgraduate students run their own trading simulations.", cn: "当然。本科生从有指导的项目开始，研究生则自主开展交易模拟。" },
         { sp: "You", en: "How does this approach work in practice?", cn: "这种方法在实际中如何运作？" },
         { sp: "Professor", en: "Students work in small teams, and each team is paired with an academic mentor.", cn: "学生以小组形式工作，每个小组都配备一位学术导师。" },
         { sp: "You", en: "Would it be possible to see a demonstration of the equipment?", cn: "有没有可能看一下设备的演示？" },
-        { sp: "Professor", en: "Of course. Let me ask one of our doctoral students to show you.", cn: "当然。我请一位博士生来演示。" }
+        { sp: "Professor", en: "Of course. Let me ask one of our postgraduate students to show you.", cn: "当然。我请一位研究生来演示。" }
       ]
     },
     shadow: [
@@ -5394,7 +5556,7 @@ const DAYS = [
         why: "Would it be possible... 是礼貌请求；show me now 命令感强，play with 不适合正式参访。"
       },
       {
-        q: "以下哪句是对实验室成果既真诚又得体的赞美？",
+        q: "以下哪句是对交易实验室的设施既真诚又得体的赞美？",
         opts: [
           "This is most impressive. We'd be very interested in learning more.",
           "This is the best lab in the world, much better than ours.",
@@ -5406,15 +5568,15 @@ const DAYS = [
     ],
     tip: {
       title: "参观礼仪",
-      body: "参观实验室前确认是否需穿安全背心、护目镜；未经允许不要触碰设备或拍照。提问时围绕教学、科研、学生培养，比只问设备价格更能赢得对方尊重。"
+      body: "参观教学设施前先确认是否允许拍照；未经允许不要触碰设备或终端。提问时围绕教学、学生培养与支持服务，比只问设备价格更能赢得对方尊重。"
     }
   },
   {
     id: 14,
     week: 2,
     tag: "复盘",
-    title: "第二周复盘：学术与行政洽谈",
-    sub: "用一段完整陈述串起校情、合作、教学、科研与日程",
+    title: "第二周复盘：合作办学洽谈",
+    sub: "用一段完整陈述串起校情、项目、师资、质量与日程",
     objectives: [
       "整合第二周表达，完成 60—90 秒合作陈述",
       "听懂并复述关键数字与条件",
@@ -5427,9 +5589,9 @@ const DAYS = [
         note: "summarise where we are 是阶段总结的实用开头。"
       },
       {
-        en: "There is clear common ground in student mobility and joint research.",
-        cn: "在学生流动和联合研究方面，我们有明确的共同点。",
-        note: "common ground 共同点；student mobility 学生流动。"
+        en: "There is clear common ground in student progression and staff exchange.",
+        cn: "在学生升学和教师交流方面，我们有明确的共同点。",
+        note: "common ground 共同点；student progression 学生升学衔接。"
       },
       {
         en: "The next step would be to identify two or three concrete areas.",
@@ -5447,8 +5609,8 @@ const DAYS = [
       context: "周五下午，双方用十分钟总结本周洽谈成果与下一步安排。",
       lines: [
         { sp: "Host", en: "It's been a productive week. How would you sum up where we are?", cn: "这一周很有收获。您会如何总结我们目前的进展？" },
-        { sp: "You", en: "Let me summarise where we are after this week's discussions. There is clear common ground in student mobility and joint research.", cn: "我来总结一下本周讨论后的进展。在学生流动和联合研究方面，我们有明确的共同点。" },
-        { sp: "Host", en: "I agree. We've also had useful conversations about quality assurance and funding.", cn: "我同意。我们在质量保障和经费方面也进行了有益探讨。" },
+        { sp: "You", en: "Let me summarise where we are after this week's discussions. There is clear common ground in student progression and staff exchange.", cn: "我来总结一下本周讨论后的进展。在学生升学和教师交流方面，我们有明确的共同点。" },
+        { sp: "Host", en: "I agree. We've also had useful conversations about quality assurance and entry requirements.", cn: "我同意。我们在质量保障和入学要求方面也进行了有益探讨。" },
         { sp: "You", en: "Exactly. The next step would be to identify two or three concrete areas and set up working groups.", cn: "正是。下一步是确定两到三个具体领域，并成立工作小组。" },
         { sp: "Host", en: "Shall we aim to agree on those areas before you leave?", cn: "我们争取在您离开前就这些领域达成一致好吗？" },
         { sp: "You", en: "That sounds sensible. I'm confident that we can take this forward together.", cn: "这很合理。我相信我们可以共同把这件事推进下去。" }
@@ -5462,10 +5624,10 @@ const DAYS = [
         tip: "summarise 重音在首音节 /ˈsʌməraɪz/；重读 summarise、where we are、discussions。"
       },
       {
-        en: "There is clear common ground in student mobility and joint research.",
-        cn: "在学生流动和联合研究方面，我们有明确的共同点。",
+        en: "There is clear common ground in student progression and staff exchange.",
+        cn: "在学生升学和教师交流方面，我们有明确的共同点。",
         focus: "连读与重音",
-        tip: "common ground 连读；重读 clear、common ground、mobility、joint research。"
+        tip: "common ground 连读；重读 clear、common ground、progression、staff exchange。"
       },
       {
         en: "I'm confident that we can take this forward together.",
@@ -5607,8 +5769,8 @@ const DAYS = [
     ],
     phrases: [
       {
-        en: "From our point of view, the priority should be student mobility.",
-        cn: "从我们的角度看，优先事项应该是学生流动。",
+        en: "From our point of view, the priority should be student progression.",
+        cn: "从我们的角度看，优先事项应该是学生升学衔接。",
         note: "From our point of view... 比 I think 更正式，适合会议。"
       },
       {
@@ -5629,22 +5791,22 @@ const DAYS = [
     ],
     dialogue: {
       title: "讨论合作优先事项",
-      context: "会议上，双方对“先做学生交换还是先做联合研究”有不同侧重。",
+      context: "会议上，双方对“先做联合硕士项目还是先做学生升学衔接”有不同侧重。",
       lines: [
-        { sp: "Host", en: "I think we should focus on joint research first. It has the greatest impact.", cn: "我认为我们应该先聚焦联合研究，它的影响最大。" },
-        { sp: "You", en: "I see your point, but I wonder if we might take a different approach. From our point of view, the priority should be student mobility.", cn: "我理解您的意思，但我想我们是否可以换一种思路。从我们的角度看，优先事项应该是学生流动。" },
-        { sp: "Host", en: "Interesting. Why do you see student mobility as the priority?", cn: "有意思。为什么您认为学生流动应优先？" },
-        { sp: "You", en: "Because it builds trust quickly and creates a pipeline for future researchers.", cn: "因为它能迅速建立信任，并为未来的研究人员培养梯队。" },
-        { sp: "Host", en: "That's fair, though research income is also important to us.", cn: "有道理，不过科研经费对我们也很重要。" },
+        { sp: "Host", en: "I think we should focus on a joint master's programme first. It has the greatest impact.", cn: "我认为我们应该先聚焦联合硕士项目，它的影响最大。" },
+        { sp: "You", en: "I see your point, but I wonder if we might take a different approach. From our point of view, the priority should be student progression.", cn: "我理解您的意思，但我想我们是否可以换一种思路。从我们的角度看，优先事项应该是学生升学衔接。" },
+        { sp: "Host", en: "Interesting. Why do you see student progression as the priority?", cn: "有意思。为什么您认为学生升学衔接应优先？" },
+        { sp: "You", en: "Because it builds trust quickly and gives more students a clear route to your university.", cn: "因为它能迅速建立信任，也让更多学生有清晰的升学路径。" },
+        { sp: "Host", en: "That's fair, though a flagship joint programme is also important to us.", cn: "有道理，不过一个旗舰联合项目对我们也很重要。" },
         { sp: "You", en: "Perhaps a workable compromise would be to run a pilot in both areas over twelve months.", cn: "也许一个可行的折中方案是在两个领域同时开展为期十二个月的试点。" }
       ]
     },
     shadow: [
       {
-        en: "From our point of view, the priority should be student mobility.",
-        cn: "从我们的角度看，优先事项应该是学生流动。",
+        en: "From our point of view, the priority should be student progression.",
+        cn: "从我们的角度看，优先事项应该是学生升学衔接。",
         focus: "重音与弱读",
-        tip: "From our 弱读连读；重读 point of view、priority、student mobility，mobility 重音在第二音节 /məʊˈbɪləti/。"
+        tip: "From our 弱读连读；重读 point of view、priority、student progression，progression 重音在第二音节 /prəˈɡreʃn/。"
       },
       {
         en: "Could I offer a slightly different perspective?",
@@ -5817,9 +5979,9 @@ const DAYS = [
       lines: [
         { sp: "You", en: "We're nearly at time. Let me summarise the main points before we move on.", cn: "时间快到了。在继续之前，我先总结一下要点。" },
         { sp: "Host", en: "Please do.", cn: "请讲。" },
-        { sp: "You", en: "We seem to have reached agreement on the pilot programme, with two student cohorts and one joint research team.", cn: "我们似乎已经就试点项目达成一致：两个学生批次和一个联合研究团队。" },
+        { sp: "You", en: "We seem to have reached agreement on the pilot programme, with two student cohorts and one staff exchange group.", cn: "我们似乎已经就试点项目达成一致：两个学生批次和一个教师交流小组。" },
         { sp: "You", en: "Could we clarify who will take the lead on each action?", cn: "我们能否明确每项行动由谁牵头？" },
-        { sp: "Host", en: "I'll lead on the student cohort, and Dr Wang can lead on the research team.", cn: "学生批次由我牵头，研究团队可以由王博士牵头。" },
+        { sp: "Host", en: "I'll lead on the student cohort, and Dr Wang can lead on the staff exchange.", cn: "学生批次由我牵头，教师交流可以由王博士牵头。" },
         { sp: "You", en: "That's clear. Let's aim to have the draft agreement ready by mid-April. I'll circulate the minutes tomorrow.", cn: "很清楚。我们争取四月中旬前准备好协议草案。我明天会把纪要发给大家。" }
       ]
     },
@@ -5909,7 +6071,7 @@ const DAYS = [
       lines: [
         { sp: "Host", en: "Thank you all for joining us for this signing ceremony. Would you like to say a few words?", cn: "感谢各位出席签约仪式。您愿意讲几句吗？" },
         { sp: "You", en: "Thank you. It is a great pleasure to witness the signing of this agreement.", cn: "谢谢。很高兴见证这份协议的签署。" },
-        { sp: "You", en: "This agreement marks a new chapter in our partnership, particularly in student exchange and joint research.", cn: "这份协议标志着我们合作的新篇章，尤其是在学生交流和联合研究方面。" },
+        { sp: "You", en: "This agreement marks a new chapter in our partnership, particularly in student progression and staff exchange.", cn: "这份协议标志着我们合作的新篇章，尤其是在学生升学和教师交流方面。" },
         { sp: "You", en: "I would like to thank everyone who has worked so hard to make this possible.", cn: "感谢每一位为促成此事付出辛勤努力的同仁。" },
         { sp: "Host", en: "Thank you. Now, if you would kindly sign here, we can exchange copies.", cn: "谢谢。现在请您在这里签字，然后我们交换文本。" },
         { sp: "You", en: "With pleasure. Shall we have a group photo with both delegations afterwards?", cn: "非常乐意。之后我们两个代表团一起合个影好吗？" }
@@ -6000,10 +6162,10 @@ const DAYS = [
       context: "签约仪式后，校方媒体记者邀请你用英语说几句。",
       lines: [
         { sp: "Reporter", en: "Congratulations on the agreement. What does this partnership mean for your students?", cn: "祝贺协议签署。这次合作对贵校学生意味着什么？" },
-        { sp: "You", en: "Thank you for inviting me. The most important outcome is the opportunity for our students to study and research here.", cn: "感谢邀请。最重要的成果是我们的学生有机会来这里学习和研究。" },
+        { sp: "You", en: "Thank you for inviting me. The most important outcome is the opportunity for our students to study here.", cn: "感谢邀请。最重要的成果是我们的学生有机会来这里学习。" },
         { sp: "Reporter", en: "Will there be new funding for the programme?", cn: "这个项目会有新的经费支持吗？" },
         { sp: "You", en: "We're still at an early stage, so I won't pre-empt the discussions. We look forward to sharing more details once the arrangements are confirmed.", cn: "我们仍处于早期阶段，所以不便预先判断讨论结果。安排确认后，我们期待分享更多细节。" },
-        { sp: "Reporter", en: "Finally, what would you say to students who are considering the exchange?", cn: "最后，您对正在考虑参加交换的学生有什么建议？" },
+        { sp: "Reporter", en: "Finally, what would you say to students who are considering studying here?", cn: "最后，您对正在考虑来这里学习的学生有什么建议？" },
         { sp: "You", en: "I would say: be curious, be prepared, and make the most of every conversation.", cn: "我想说：保持好奇，做好准备，充分利用每一次交流。" }
       ]
     },
@@ -6185,7 +6347,7 @@ const DAYS = [
       title: "招待会上的偶遇",
       context: "校方招待会上，你端着饮料，想加入一位英方教授的谈话。",
       lines: [
-        { sp: "You", en: "May I join you? I don't think we've met. I'm with the visiting delegation from China.", cn: "我可以加入吗？我们好像还没见过。我是来自中国的访问代表团成员。" },
+        { sp: "You", en: "May I join you? I don't think we've met. I'm with the visiting delegation from Xiamen University.", cn: "我可以加入吗？我们好像还没见过。我是厦门大学访问代表团的成员。" },
         { sp: "Professor", en: "Of course. I'm James, from the School of Engineering. Welcome.", cn: "当然可以。我是工程学院的 James，欢迎你们。" },
         { sp: "You", en: "Thank you. Have you been working with the university long?", cn: "谢谢。您在这所大学工作很久了吗？" },
         { sp: "Professor", en: "About twelve years now. I mostly work on sustainable cities.", cn: "到现在大约十二年了。我主要研究可持续城市。" },
@@ -6254,8 +6416,8 @@ const DAYS = [
     ],
     phrases: [
       {
-        en: "We've brought a small gift from our university to mark the occasion.",
-        cn: "我们带来了一份学校的小礼物，以纪念这次访问。",
+        en: "We've brought a small gift from Xiamen University to mark the occasion.",
+        cn: "我们带来了一份厦门大学的小礼物，以纪念这次访问。",
         note: "to mark the occasion 为纪念这一场合，自然得体。"
       },
       {
@@ -6278,7 +6440,7 @@ const DAYS = [
       title: "互赠礼物",
       context: "会谈结束后，双方互赠纪念品。",
       lines: [
-        { sp: "You", en: "Professor Hughes, we've brought a small gift from our university to mark the occasion.", cn: "Hughes 教授，我们带来了一份学校的小礼物，以纪念这次访问。" },
+        { sp: "You", en: "Professor Hughes, we've brought a small gift from Xiamen University to mark the occasion.", cn: "Hughes 教授，我们带来了一份厦门大学的小礼物，以纪念这次访问。" },
         { sp: "Prof. Hughes", en: "That's very kind of you. May I open it now?", cn: "您太客气了。我可以现在打开吗？" },
         { sp: "You", en: "Please do. It's a silk scarf made by local craftspeople in our region.", cn: "请便。这是一条丝巾，由我们当地的手艺人制作。" },
         { sp: "Prof. Hughes", en: "It's beautiful. Thank you so much. We have something for you too. Please accept this small token of our appreciation.", cn: "真漂亮，非常感谢。我们也有东西送给您，请收下这份代表我们心意的小礼物。" },
@@ -6309,12 +6471,12 @@ const DAYS = [
       {
         q: "赠送礼物时，以下哪句最得体？",
         opts: [
-          "We've brought a small gift from our university to mark the occasion.",
+          "We've brought a small gift from Xiamen University to mark the occasion.",
           "This is very expensive, so you must keep it.",
           "We didn't know what to buy, so here is something random."
         ],
         a: 0,
-        why: "说明礼物来自学校、为纪念访问而准备，得体且有分寸；谈价格或显得随意都不合适。"
+        why: "说明礼物来自厦门大学、为纪念访问而准备，得体且有分寸；谈价格或显得随意都不合适。"
       },
       {
         q: "收到对方礼物时，最礼貌的反应是：",
@@ -6437,9 +6599,9 @@ const DAYS = [
     ],
     phrases: [
       {
-        en: "Our city is known for its long history and vibrant cultural scene.",
-        cn: "我们这座城市以悠久历史和活跃的文化氛围著称。",
-        note: "be known for... 以……著称；vibrant cultural scene 活跃的文化氛围。"
+        en: "Xiamen is a coastal city known for its island scenery and rich cultural heritage.",
+        cn: "厦门是一座海滨城市，以海岛风光和深厚的文化底蕴著称。",
+        note: "be known for... 以……著称；coastal city 海滨城市，island scenery 海岛风光。"
       },
       {
         en: "What I find particularly interesting is how students learn through projects.",
@@ -6462,7 +6624,7 @@ const DAYS = [
       context: "午宴上，你与英方教授聊起两国的城市与教育。",
       lines: [
         { sp: "Professor", en: "You mentioned your city is quite different from London. What is it known for?", cn: "您提到贵市与伦敦很不一样。它以什么著称？" },
-        { sp: "You", en: "Our city is known for its long history and vibrant cultural scene. What I find particularly interesting here is how students learn through projects.", cn: "我们这座城市以悠久历史和活跃的文化氛围著称。在这里，我觉得特别有意思的是学生通过项目来学习。" },
+        { sp: "You", en: "Xiamen is a coastal city known for its island scenery and rich cultural heritage. What I find particularly interesting here is how students learn through projects.", cn: "厦门是一座海滨城市，以海岛风光和深厚的文化底蕴著称。在这里，我觉得特别有意思的是学生通过项目来学习。" },
         { sp: "Professor", en: "Yes, we try to combine academic rigour with practical experience.", cn: "是的，我们努力把学术严谨与实践经验结合起来。" },
         { sp: "You", en: "There's a lot we can learn from each other's approaches. How do you balance the two?", cn: "我们双方的许多做法可以相互借鉴。你们如何平衡这两者？" },
         { sp: "Professor", en: "It isn't always easy. Students often work with industry partners on real problems.", cn: "并不总是容易。学生经常与产业伙伴合作，解决真实问题。" },
@@ -6471,10 +6633,10 @@ const DAYS = [
     },
     shadow: [
       {
-        en: "Our city is known for its long history and vibrant cultural scene.",
-        cn: "我们这座城市以悠久历史和活跃的文化氛围著称。",
+        en: "Xiamen is a coastal city known for its island scenery and rich cultural heritage.",
+        cn: "厦门是一座海滨城市，以海岛风光和深厚的文化底蕴著称。",
         focus: "词重音与节奏",
-        tip: "vibrant 重音在首音节 /ˈvaɪbrənt/；重读 long history、vibrant、cultural scene。"
+        tip: "coastal 重音在首音节 /ˈkəʊstl/；heritage 重音在首音节 /ˈherɪtɪdʒ/；重读 island scenery、rich cultural heritage；Xiamen 的 X 读 /ʃ/。"
       },
       {
         en: "There's a lot we can learn from each other's approaches.",
@@ -6626,8 +6788,8 @@ const DAYS = [
         note: "brief overview 简要概述，汇报开场自然。"
       },
       {
-        en: "We reached agreement on three areas: student exchange, joint research and an annual seminar.",
-        cn: "我们在三个领域达成共识：学生交换、联合研究和年度研讨会。",
+        en: "We reached agreement on three areas: student progression, staff exchange and an annual seminar.",
+        cn: "我们在三个领域达成共识：学生升学衔接、教师交流和年度研讨会。",
         note: "reached agreement on... 达成共识；three areas 后接并列，条理清楚。"
       },
       {
@@ -6648,7 +6810,7 @@ const DAYS = [
         { sp: "Chair", en: "Could you give us a brief report on the UK visit?", cn: "能否简要汇报一下此次英国之行？" },
         { sp: "You", en: "Certainly. I'd like to begin with a brief overview of the visit, and then move on to the main outcomes.", cn: "当然。我先简要介绍访问总体情况，再谈主要成果。" },
         { sp: "Chair", en: "What were the key outcomes?", cn: "主要成果有哪些？" },
-        { sp: "You", en: "We reached agreement on three areas: student exchange, joint research and an annual seminar.", cn: "我们在三个领域达成共识：学生交换、联合研究和年度研讨会。" },
+        { sp: "You", en: "We reached agreement on three areas: student progression, staff exchange and an annual seminar.", cn: "我们在三个领域达成共识：学生升学衔接、教师交流和年度研讨会。" },
         { sp: "Chair", en: "Were there any outstanding issues?", cn: "还有哪些尚未解决的问题？" },
         { sp: "You", en: "The main outstanding issue is the funding model. I recommend setting up a small working group to take this forward.", cn: "目前主要的待解决问题是经费模式。我建议成立一个工作小组来推进落实。" }
       ]
@@ -6728,9 +6890,9 @@ const DAYS = [
         note: "What matters most is... 强调重点；turn... into results 落到实处。"
       },
       {
-        en: "We look forward to welcoming you to our university in the near future.",
-        cn: "我们期待在不久的将来欢迎你们来我校访问。",
-        note: "welcome you to... 邀请回访的得体表达。"
+        en: "We look forward to welcoming you to Xiamen University in the near future.",
+        cn: "我们期待在不久的将来欢迎你们访问厦门大学。",
+        note: "welcome you to... 邀请回访的得体表达，后面接校名更具体。"
       }
     ],
     dialogue: {
@@ -6742,7 +6904,7 @@ const DAYS = [
         { sp: "Host", en: "What do you see as the most important next step?", cn: "您认为最重要的下一步是什么？" },
         { sp: "You", en: "What matters most now is turning this plan into results. We'll set up working groups and report back within three months.", cn: "现在最重要的是把计划变成成果。我们将成立工作小组，并在三个月内反馈进展。" },
         { sp: "Host", en: "And we would be delighted to continue the conversation in China.", cn: "我们也很乐意在中国继续这场对话。" },
-        { sp: "You", en: "We look forward to welcoming you to our university in the near future. Thank you once again for your wonderful hospitality.", cn: "我们期待在不久的将来欢迎你们来我校访问。再次感谢你们的热情接待。" }
+        { sp: "You", en: "We look forward to welcoming you to Xiamen University in the near future. Thank you once again for your wonderful hospitality.", cn: "我们期待在不久的将来欢迎你们访问厦门大学。再次感谢你们的热情接待。" }
       ]
     },
     shadow: [
@@ -6759,10 +6921,10 @@ const DAYS = [
         tip: "重读 matters most、turning、results；plan into 连读为 /plænˈɪntə/。"
       },
       {
-        en: "We look forward to welcoming you to our university in the near future.",
-        cn: "我们期待在不久的将来欢迎你们来我校访问。",
+        en: "We look forward to welcoming you to Xiamen University in the near future.",
+        cn: "我们期待在不久的将来欢迎你们访问厦门大学。",
         focus: "长句节奏",
-        tip: "按意群停顿：We look forward to welcoming you / to our university / in the near future；重读 welcoming、university、near future。"
+        tip: "按意群停顿：We look forward to welcoming you / to Xiamen University / in the near future；重读 welcoming、Xiamen University、near future。"
       }
     ],
     quiz: [
@@ -6779,7 +6941,7 @@ const DAYS = [
       {
         q: "你想邀请对方回访学校，最得体的说法是：",
         opts: [
-          "We look forward to welcoming you to our university in the near future.",
+          "We look forward to welcoming you to Xiamen University in the near future.",
           "You should come to China next time.",
           "Please visit us, or we will be unhappy."
         ],
@@ -6791,6 +6953,76 @@ const DAYS = [
       title: "结业之后",
       body: "出访前最后一周，每天保持 15 分钟“热口”：听一段对话、跟读 3 句、自测 5 个表达。把最常用的 20 句打印或存在手机备忘录里，登机前再读一遍。真正让英语派上用场的，不是背了多少，而是关键时刻敢开口。"
     }
+  }
+];
+
+/* 英国当地生活常用语（随身口语，不计入 28 天课程与复习计划） */
+const LIFE_SCENES = [
+  {
+    tag: "咖啡",
+    title: "咖啡馆与简餐",
+    sub: "点单、外带、换奶与付款",
+    phrases: [
+      { en: "Could I have a flat white and a croissant, please?", cn: "请给我一杯平白咖啡和一个可颂。", note: "Could I have..., please? 是柜台点单最稳妥的句式；flat white 是英式常见咖啡。" },
+      { en: "Take away, please.", cn: "外带，谢谢。", note: "店员常问 Eat in or take away?；英式外带说 take away（名词 takeaway），堂食说 eat in。" },
+      { en: "Could you make it with oat milk?", cn: "可以换成燕麦奶吗？", note: "oat milk 燕麦奶，soya milk 豆奶；乳糖不耐受可说 I'm lactose intolerant." },
+      { en: "Do you take contactless?", cn: "可以非接触支付吗？", note: "contactless 指拍银行卡或手机支付；也可问 Can I pay by card?" }
+    ]
+  },
+  {
+    tag: "点餐",
+    title: "餐厅点餐",
+    sub: "订位、点菜、说明过敏与结账",
+    phrases: [
+      { en: "I have a table booked under the name Li, for seven o'clock.", cn: "我用李这个名字订了七点的位子。", note: "book a table 订位；under the name... 报预订用的姓名。" },
+      { en: "What would you recommend as a main course?", cn: "主菜您推荐哪一道？", note: "recommend 推荐；菜单上一般分 starters、mains、desserts。" },
+      { en: "I'm allergic to nuts. Does this dish contain any nuts?", cn: "我对坚果过敏。这道菜含坚果吗？", note: "allergic to... 对……过敏；严重过敏可说 I have a severe nut allergy." },
+      { en: "Could we have the bill, please?", cn: "请给我们结账。", note: "英式说 bill，美式说 check；想给小费可说 Keep the change 或 No change, thanks." }
+    ]
+  },
+  {
+    tag: "药超",
+    title: "超市与药店",
+    sub: "找货架、买感冒药、问处方",
+    phrases: [
+      { en: "Excuse me, which aisle is the bottled water in?", cn: "请问瓶装水在哪个货架？", note: "aisle 读 /aɪl/，指货架之间的通道。" },
+      { en: "I'm looking for a cold remedy. What would you suggest?", cn: "我在找感冒药，您有什么推荐？", note: "cold remedy 感冒药；药店叫 pharmacy，药剂师叫 pharmacist。" },
+      { en: "Could I have something for a sore throat?", cn: "能给我点润喉的药吗？", note: "sore throat 喉咙痛；货架上的非处方药可以直接拿。" },
+      { en: "Do I need a prescription for this?", cn: "这个需要处方吗？", note: "prescription 处方；必须凭处方购买的药写作 prescription-only。" }
+    ]
+  },
+  {
+    tag: "出行",
+    title: "出行与问路",
+    sub: "公交、火车、地铁与打车",
+    phrases: [
+      { en: "Does this bus go to the city centre?", cn: "这趟公交去市中心吗？", note: "英国公交站牌常写 city centre；也可问 Does it stop near...?" },
+      { en: "Which platform does the train to London depart from?", cn: "去伦敦的火车从哪个站台发车？", note: "platform 站台；depart from... 从……发车。" },
+      { en: "Excuse me, how do I get to the nearest Underground station?", cn: "请问去最近的地铁站怎么走？", note: "伦敦地铁叫 the Underground 或 the Tube；how do I get to... 是问路常用句式。" },
+      { en: "Could you call us a taxi, please?", cn: "能帮我们叫辆出租车吗？", note: "call sb a taxi 是英式常用说法；也可说 Could you get us a taxi?" }
+    ]
+  },
+  {
+    tag: "购物",
+    title: "购物与退换",
+    sub: "试穿、尺码、收据与退款",
+    phrases: [
+      { en: "Do you have this in a larger size?", cn: "这件有大一号的吗？", note: "尺码更大说 larger size，更小说 smaller size；试衣间叫 fitting room。" },
+      { en: "Could I try this on?", cn: "我可以试穿一下吗？", note: "try on 试穿；试衣间一般在店后方。" },
+      { en: "Could I have a receipt, please?", cn: "能给我一张收据吗？", note: "receipt 读 /rɪˈsiːt/，p 不发音；退换货要保留收据。" },
+      { en: "Could I get a refund for this? Here's the receipt.", cn: "这个可以退款吗？这是收据。", note: "get a refund 退款，换货说 exchange；英国多数商店 28 天内可退换。" }
+    ]
+  },
+  {
+    tag: "洗衣",
+    title: "洗衣与日常求助",
+    sub: "自助洗衣、设备故障与寄存行李",
+    phrases: [
+      { en: "Is there a laundrette nearby?", cn: "附近有自助洗衣店吗？", note: "laundrette 是英式说法（美式 laundromat）；酒店洗衣服务叫 laundry service。" },
+      { en: "How do I use this washing machine?", cn: "这台洗衣机怎么用？", note: "washing machine 洗衣机；tumble dryer 烘干机；detergent 洗衣液。" },
+      { en: "The air conditioning isn't working. Could someone take a look?", cn: "空调坏了，能派人来看看吗？", note: "take a look 来看一下，语气委婉；也可说 fix。" },
+      { en: "Could you keep my luggage until this afternoon?", cn: "能把行李寄存到今天下午吗？", note: "寄存行李说 keep 或 store my luggage；回来取说 I'll collect it this afternoon." }
+    ]
   }
 ];
 
@@ -6828,7 +7060,8 @@ const DAYS = [
     stop: `<svg ${S}><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none"/></svg>`,
     starBadge: `<svg ${S}><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></svg>`,
     bulb: `<svg ${S}><path d="M9 18h6M10 21h4"/><path d="M8.2 14.5a6 6 0 1 1 7.6 0c-.5.4-.8 1-.8 1.6V17H9v-.9c0-.6-.3-1.2-.8-1.6z"/></svg>`,
-    book: `<svg ${S}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h5"/></svg>`
+    book: `<svg ${S}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h5"/></svg>`,
+    life: `<svg ${S}><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M8.5 10V7.2a3.5 3.5 0 0 1 7 0V10"/></svg>`
   };
 
   const SKYLINE = `<svg class="hero-skyline" viewBox="0 0 360 150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6866,13 +7099,13 @@ const DAYS = [
     5: "称呼、介绍与名片",
     6: "正式晚宴与祝酒",
     7: "第一周复盘：<br>抵达与初识",
-    8: "介绍学校与<br>学科优势",
+    8: "介绍学校与<br>学院优势",
     9: "谈合作意向<br>与合作模式",
     10: "课程、学分<br>与质量保障",
-    11: "科研合作与经费",
+    11: "师资交流与<br>教师发展",
     12: "行政会见与<br>日程协调",
-    13: "参访院系与实验室",
-    14: "第二周复盘：<br>学术与行政洽谈",
+    13: "参访学院与<br>教学设施",
+    14: "第二周复盘：<br>合作办学洽谈",
     15: "会议开场与主持",
     16: "表达观点与<br>礼貌反驳",
     17: "提问、澄清与确认",
@@ -7145,6 +7378,7 @@ const DAYS = [
   let speechToken = 0;
   let speechCleanup = null;
   let playingDialogue = null;
+  let playingLife = null;
 
   function ttsSupported() {
     return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
@@ -7276,6 +7510,74 @@ const DAYS = [
         if (my !== speechToken) return;
         clearHighlight();
         const el = document.querySelector('.dlg-line[data-line="' + i + '"]');
+        if (el) {
+          el.classList.add("is-speaking");
+          if (el.scrollIntoView) {
+            try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+          }
+        }
+      };
+      u.onerror = function (ev) {
+        if (my !== speechToken) return;
+        if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+        stopSpeech();
+        showToast("朗读中断，请再试一次");
+      };
+      if (i === lines.length - 1) {
+        u.onend = function () {
+          if (my !== speechToken) return;
+          stopSpeech();
+        };
+      }
+      try { window.speechSynthesis.speak(u); } catch (e) { failed = true; stopSpeech(); showToast("朗读暂时不可用，请稍后再试"); }
+    });
+  }
+
+  function lifeCardEl(i) {
+    return document.querySelector('.life-card[data-i="' + i + '"]');
+  }
+
+  function updateLifePlayButton(idx) {
+    const btn = document.getElementById("lifePlayBtn");
+    if (!btn || !LIFE_SCENES[idx]) return;
+    const playing = playingLife === idx;
+    btn.classList.toggle("is-playing", playing);
+    btn.innerHTML = ICON.speaker + "<span>" + (playing ? "停止播放" : "播放整组（" + LIFE_SCENES[idx].phrases.length + " 句）") + "</span>";
+  }
+
+  function playLifeScene(idx) {
+    const scene = LIFE_SCENES[idx];
+    if (!scene) return;
+    if (playingLife === idx) {
+      stopSpeech();
+      return;
+    }
+    if (!ttsSupported()) {
+      showToast("当前浏览器不支持语音朗读，请改用 Safari 或 Chrome 打开");
+      return;
+    }
+    stopSpeech();
+    stopAudio();
+    playingLife = idx;
+    updateLifePlayButton(idx);
+    const lines = scene.phrases;
+    const my = speechToken;
+    function clearHi() {
+      document.querySelectorAll(".life-card.is-speaking").forEach(function (el) { el.classList.remove("is-speaking"); });
+    }
+    speechCleanup = function () {
+      clearHi();
+      playingLife = null;
+      updateLifePlayButton(idx);
+    };
+    let failed = false;
+    lines.forEach(function (p, i) {
+      if (failed) return;
+      const u = setupUtterance(new SpeechSynthesisUtterance(p.en));
+      u.onstart = function () {
+        if (my !== speechToken) return;
+        clearHi();
+        const el = lifeCardEl(i);
         if (el) {
           el.classList.add("is-speaking");
           if (el.scrollIntoView) {
@@ -8223,6 +8525,10 @@ const DAYS = [
       const idx = clampInt(p[2], 0, 2, 0);
       return { name: "shadow", raw: clean || "shadow", dayId: dayId, idx: idx };
     }
+    if (base === "life") {
+      const idx = clampInt(p[1], 0, LIFE_SCENES.length - 1, 0);
+      return { name: "life", raw: "life/" + idx, idx: idx };
+    }
     if (base === "lesson") {
       const dayId = clampInt(p[1], 1, 28, 1);
       const step = clampInt(p[2], 1, 5, 1);
@@ -8282,6 +8588,7 @@ const DAYS = [
       case "review": result = { html: renderReviewHome(), showTab: true, active: "review" }; break;
       case "saved": result = { html: renderSaved(), showTab: true, active: "review" }; break;
       case "progress": result = { html: renderProgress(), showTab: true, active: "progress" }; break;
+      case "life": result = { html: renderLife(route), showTab: true, active: "today" }; break;
       case "lesson": result = { html: renderLesson(route), showTab: false, active: "" }; break;
       case "srs": result = { html: renderSrs(), showTab: false, active: "" }; break;
       case "test": result = { html: renderTest(), showTab: false, active: "" }; break;
@@ -8289,6 +8596,7 @@ const DAYS = [
     }
 
     document.getElementById("view").innerHTML = result.html;
+    if (route.name === "life") centerLifeScene();
     renderTabbar(result.showTab, result.active);
     lastRenderedRoute = route;
     if (keepScroll) {
@@ -8433,11 +8741,55 @@ const DAYS = [
       '<a class="quick-card is-review" href="#review"><span class="quick-icon">' + ICON.review + '</span><span class="quick-title">间隔复习</span><span class="quick-meta">' + reviewMeta + '</span>' + '<span class="quick-arrow">' + ICON.chevronRight + '</span></a>' +
       '</div>';
 
-    return '<div class="page">' + masthead() + hero + guide + flow + weekStrip + quick + '</div>';
+    const lifeCount = LIFE_SCENES.reduce(function (n, s) { return n + s.phrases.length; }, 0);
+    const lifeEntry = '<div class="section-head"><h2>当地生活口语</h2><span class="sh-link" style="color:var(--muted);font-weight:600">' + LIFE_SCENES.length + ' 个场景 · ' + lifeCount + ' 句</span></div>' +
+      '<a class="quick-card is-life" href="#life"><span class="quick-icon">' + ICON.life + '</span><span class="quick-text"><span class="quick-title">生活口语随身查</span><span class="quick-meta">点餐、购物、出行、洗衣求助，出门在外随时点开听</span></span><span class="quick-arrow">' + ICON.chevronRight + '</span></a>';
+
+    return '<div class="page">' + masthead() + hero + guide + flow + weekStrip + quick + lifeEntry + '</div>';
   }
 
   function heroProgress(count, pct) {
     return '<div class="hero-progress"><div class="hero-progress-label"><span>学习进度</span><b>' + count + ' / 28 天</b></div><div class="hero-track"><i style="width:' + pct + '%"></i></div></div>';
+  }
+
+  /* ---------------- Local life phrases ---------------- */
+
+  function renderLife(route) {
+    const idx = clampInt(route && route.idx, 0, LIFE_SCENES.length - 1, 0);
+    const scene = LIFE_SCENES[idx];
+    const playing = playingLife === idx;
+    const top = '<div class="focus-top"><a class="icon-btn" href="#today" aria-label="返回今日">' + ICON.chevronLeft + '</a>' +
+      '<div class="ft-title">英国生活口语</div><div class="ft-step">' + (idx + 1) + " / " + LIFE_SCENES.length + '</div></div>';
+    const scenes = '<div class="week-strip life-scenes">' + LIFE_SCENES.map(function (s, i) {
+      const active = i === idx;
+      return '<a class="life-scene' + (active ? " is-active" : "") + '" href="#life/' + i + '"' + (active ? ' aria-current="page"' : "") + '><b>' + pad2(i + 1) + '</b><span>' + esc(s.tag) + '</span></a>';
+    }).join("") + '</div>';
+    const head = '<header class="life-head"><div class="eyebrow">LOCAL LIFE · SCENE ' + pad2(idx + 1) + '</div><h1>' + esc(scene.title) + '</h1><p class="life-sub">' + esc(scene.sub) + '</p></header>';
+    const playRow = '<button type="button" class="btn btn-primary btn-block life-play' + (playing ? " is-playing" : "") + '" id="lifePlayBtn" data-action="life-play" data-scene="' + idx + '">' + ICON.speaker + '<span>' + (playing ? "停止播放" : "播放整组（" + scene.phrases.length + " 句）") + '</span></button>';
+    const cards = scene.phrases.map(function (p, i) {
+      return '<article class="phrase-card life-card" data-i="' + i + '">' +
+        '<div class="phrase-top"><span class="phrase-no">' + pad2(i + 1) + '</span></div>' +
+        '<p class="phrase-en">' + esc(p.en) + '</p>' +
+        '<p class="phrase-cn">' + esc(p.cn) + '</p>' +
+        '<div class="phrase-foot"><button type="button" class="audio-link" data-action="life-say" data-scene="' + idx + '" data-i="' + i + '">' + ICON.speaker + '<span>听示范</span></button>' +
+        '<p class="phrase-note">' + esc(p.note) + '</p></div></article>';
+    }).join("");
+    const prev = idx > 0 ? '<a class="btn btn-soft" href="#life/' + (idx - 1) + '">' + ICON.chevronLeft + '上一组</a>' : '<a class="btn btn-soft" href="#today">回到今日</a>';
+    const next = idx < LIFE_SCENES.length - 1 ? '<a class="btn btn-primary" href="#life/' + (idx + 1) + '">下一组' + ICON.arrowRight + '</a>' : '<a class="btn btn-primary" href="#today">回到今日' + ICON.arrowRight + '</a>';
+    const nav = '<div class="life-nav">' + prev + next + '</div>';
+    const tip = '<div class="plan-note life-tip">' + ICON.bulb + '<div><b>当地小提示：</b>日常小额付款多用拍卡或手机 contactless，备一点零钱即可；买药先问药店 pharmacist；紧急求助拨 999，非紧急医疗咨询拨 111。这组句子不计入 28 天进度，随时点开听。</div></div>';
+    return '<div class="life-view">' + top + '<div class="page life-page">' + head + scenes + playRow + cards + nav + tip + '</div></div>';
+  }
+
+  function centerLifeScene() {
+    const strip = document.querySelector(".life-scenes");
+    const active = document.querySelector(".life-scene.is-active");
+    if (!strip || !active) return;
+    const sr = strip.getBoundingClientRect();
+    const ar = active.getBoundingClientRect();
+    if (ar.left < sr.left + 12 || ar.right > sr.right - 12) {
+      strip.scrollLeft += ar.left - sr.left - 16;
+    }
   }
 
   /* ---------------- Plan ---------------- */
@@ -9326,6 +9678,19 @@ const DAYS = [
       const dayId = Number(actionEl.getAttribute("data-day"));
       prepareSpeechAction();
       playDialogue(dayId);
+      return;
+    }
+    if (action === "life-say") {
+      const si = clampInt(actionEl.getAttribute("data-scene"), 0, LIFE_SCENES.length - 1, 0);
+      const pi = clampInt(actionEl.getAttribute("data-i"), 0, LIFE_SCENES[si].phrases.length - 1, 0);
+      prepareSpeechAction();
+      onlineSpeak(LIFE_SCENES[si].phrases[pi].en);
+      return;
+    }
+    if (action === "life-play") {
+      const si = clampInt(actionEl.getAttribute("data-scene"), 0, LIFE_SCENES.length - 1, 0);
+      prepareSpeechAction();
+      playLifeScene(si);
       return;
     }
     if (action === "play-shadow") {
